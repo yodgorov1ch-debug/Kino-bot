@@ -1,6 +1,15 @@
 import asyncio
 import sqlite3
 from aiogram import Bot, Dispatcher, types
+from aiogram.client.session.aiohttp import AiohttpSession
+from aiogram.client.telegram import TelegramAPIServer
+
+
+LOCAL_SERVER_URL = "telegram-bot-api-production-2a368d0b.up.railway.app"
+
+session = AiohttpSession(
+    api=TelegramAPIServer.from_base(LOCAL_SERVER_URL)
+)
 from aiogram.filters import CommandStart, Command
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.enums import ChatMemberStatus
@@ -12,7 +21,7 @@ ADMIN_ID = 9169887474
 CHANNEL_USERNAME = "@ult1matemovies"  
 CHANNEL_LINK = "https://t.me/ult1matemovies" 
 
-bot = Bot(token=BOT_TOKEN)
+bot = Bot(token=BOT_TOKEN, session=session)
 dp = Dispatcher()
 
 # ===== 2. MA'LUMOTLAR BAZASI =====
